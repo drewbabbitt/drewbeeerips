@@ -55,12 +55,15 @@ Rule of thumb from the brand art: **black canvas, purple energy, gold payoff, wh
 - `.section` / `.section-head` — standard section spacing with kicker + headline
 - `.site-footer` — 3-column footer: brand blurb, quick links, socials; bottom bar with © and "Prices in USD • Ships from the USA"
 - `.chip` status chips: `.chip-available` (gold), `.chip-sold` (dim, strikethrough price), `.chip-pending` (purple)
+- `.comp-strip` — market context on card tiles: struck-through last-sold comp, gold "save N%", "sold comps" link. Rendered by site.js when `comp`/`marketLow` present; never shown on sold cards.
+- `.spark-row` — tiny single-series price-history sparkline (purple 2px line, gold end dot, dim caption). Rendered when `history` has ≥3 points. Text stays in ink tokens, never series color.
+- `.g-tile` / `.gallery-grid` — Galleria photo tiles (see gallery.html + assets/css/gallery.css): permanent bottom scrim with title, platform badge (gold = eBay, purple = Whatnot), whole tile links out.
 - `.lightning-divider` — thin purple gradient hr with glow
 
 ## Page furniture required on EVERY page
 
 1. Same `<head>` block: charset, viewport, title `<Page> — DREWBEEE RIPS`, meta description, favicon links, Google Fonts, `assets/css/base.css`, then the page's own `assets/css/<page>.css`, theme-color `#0B0713`.
-2. Identical `.site-header` nav markup (copy exactly from the snippet in the base.css header comment): Home / Shop Singles / Live Rips / FAQ / About + live pill. Mark the current page's link with `class="active"` and `aria-current="page"`.
+2. Identical `.site-header` nav markup (copy exactly from the snippet in the base.css header comment): Home / Shop Singles / Galleria / Live Rips / FAQ / About + live pill. Mark the current page's link with `class="active"` and `aria-current="page"`.
 3. Identical `.site-footer`.
 4. `assets/js/site.js` at end of body (provides SITE config + card rendering helpers).
 

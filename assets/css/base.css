@@ -14,6 +14,7 @@
        <nav class="site-nav" aria-label="Main">
          <a href="index.html">Home</a>
          <a href="singles.html">Shop Singles</a>
+         <a href="gallery.html">Galleria</a>
          <a href="live.html">Live Rips</a>
          <a href="faq.html">FAQ</a>
          <a href="about.html">About</a>
@@ -276,6 +277,23 @@ a:hover { color: var(--gold); }
 @media (max-width: 560px) {
   .card-buy .btn { font-size: 0.72rem; letter-spacing: 0.03em; }
 }
+
+/* Comp strip + sparkline (market context on card tiles) */
+.comp-strip {
+  font-size: 0.76rem; color: var(--ink-dim); margin-top: 2px;
+  display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline;
+}
+.comp-was { text-decoration: line-through; text-decoration-color: rgba(185, 174, 203, 0.6); }
+.comp-save {
+  color: var(--gold-hot); font-weight: 800; text-transform: uppercase;
+  font-size: 0.7rem; letter-spacing: 0.04em;
+}
+.comp-link { font-size: 0.72rem; color: var(--purple-hot); text-decoration: underline; text-underline-offset: 2px; }
+.comp-link:hover { color: var(--gold-hot); }
+
+.spark-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.spark { flex: none; opacity: 0.9; }
+.spark-note { font-size: 0.7rem; color: var(--ink-dim); letter-spacing: 0.02em; }
 
 .chip {
   font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;

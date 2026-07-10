@@ -31,8 +31,27 @@ To mark sold: "mark the Skenes sold". To feature on the homepage: `"featured": t
 | `image` | `"assets/img/cards/skenes.jpg"` or `null` | null → branded placeholder |
 | `buyUrl` | eBay/Whatnot listing URL or `null` | null → "DM to Buy" button |
 | `featured` | `true` | shows on homepage |
+| `comp` | `9` | last SOLD price you saw when listing — shows "comp $9 · save 44%" |
+| `compUrl` | eBay sold-search URL | "sold comps" link on the tile |
+| `history` | `[{"d":"2026-06-01","p":8}, …]` | ≥3 points → tiny trend sparkline on the tile |
+| `marketLow` / `marketLowUrl` / `marketCheckedAt` | auto | written by the nightly Action — don't edit by hand |
 
-**The 8 starter cards are SAMPLES** (`notes` says so) — replace them as real inventory goes up.
+Live inventory ships empty (`cards.json` = `[]`); `data/cards.sample.json` shows the shape, including the analytics fields.
+
+## Galleria (`gallery.html` + `data/gallery.json`)
+
+Photo wall of hits + inventory, every tile links out. Add entries like `data/gallery.sample.json`: `id, title, subtitle, image (assets/img/gallery/…), href (listing URL), platform ("ebay"|"whatnot"|"none")`. Same workflow: tell Claude "put the Skenes /99 on the wall with this photo and eBay link."
+
+## Nightly market refresh (GitHub Action)
+
+`.github/workflows/refresh-comps.yml` runs daily and writes each unsold card's **current market low** (lowest active eBay Buy-It-Now) to `marketLow`. It is dormant until two repo secrets exist:
+
+1. Create a free account at developer.ebay.com → create a **production keyset**
+2. Repo → Settings → Secrets and variables → Actions → add `EBAY_CLIENT_ID` and `EBAY_CLIENT_SECRET`
+3. Test with Actions tab → "Refresh market comps" → Run workflow
+4. Note: the nightly cron only registers once this workflow file is on the **default branch** (merge PR #1); until then use Run workflow manually. It checks out/pushes `SITE_BRANCH` (currently `build`) — change that env in the workflow to `main` after the merge + Pages switch.
+
+**Honesty note:** eBay's true sold-price API (Marketplace Insights) is invite-only, so automation covers *asking* prices. The `comp` field (what it actually last sold for) is entered manually when you list a card and stays the headline number.
 
 ## TODOs Drew needs to confirm
 

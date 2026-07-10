@@ -14,7 +14,27 @@
     "image": null,
     "buyUrl": null,
     "featured": true,
-    "notes": "SAMPLE CARD — replace with real inventory"
+    "notes": "SAMPLE CARD \u2014 replace with real inventory",
+    "comp": 6.5,
+    "compUrl": "https://www.ebay.com/sch/i.html?_nkw=2024+Topps+Chrome+Jackson+Merrill+195+RC&LH_Sold=1&LH_Complete=1",
+    "history": [
+      {
+        "d": "2026-05-15",
+        "p": 8.0
+      },
+      {
+        "d": "2026-05-29",
+        "p": 7.25
+      },
+      {
+        "d": "2026-06-12",
+        "p": 6.75
+      },
+      {
+        "d": "2026-06-26",
+        "p": 6.5
+      }
+    ]
   },
   {
     "id": "sample-002",
@@ -31,7 +51,28 @@
     "image": null,
     "buyUrl": null,
     "featured": true,
-    "notes": "SAMPLE CARD — replace with real inventory"
+    "notes": "SAMPLE CARD \u2014 replace with real inventory",
+    "comp": 9.0,
+    "compUrl": "https://www.ebay.com/sch/i.html?_nkw=2024+Topps+Update+Paul+Skenes+US1&LH_Sold=1&LH_Complete=1",
+    "marketLow": 8.5,
+    "history": [
+      {
+        "d": "2026-05-15",
+        "p": 7.5
+      },
+      {
+        "d": "2026-05-29",
+        "p": 8.0
+      },
+      {
+        "d": "2026-06-12",
+        "p": 8.75
+      },
+      {
+        "d": "2026-06-26",
+        "p": 9.0
+      }
+    ]
   },
   {
     "id": "sample-003",
@@ -48,7 +89,7 @@
     "image": null,
     "buyUrl": null,
     "featured": true,
-    "notes": "SAMPLE CARD — replace with real inventory"
+    "notes": "SAMPLE CARD \u2014 replace with real inventory"
   },
   {
     "id": "sample-004",
@@ -65,7 +106,7 @@
     "image": null,
     "buyUrl": null,
     "featured": false,
-    "notes": "SAMPLE CARD — replace with real inventory"
+    "notes": "SAMPLE CARD \u2014 replace with real inventory"
   },
   {
     "id": "sample-005",
@@ -82,13 +123,13 @@
     "image": null,
     "buyUrl": null,
     "featured": true,
-    "notes": "SAMPLE CARD — replace with real inventory"
+    "notes": "SAMPLE CARD \u2014 replace with real inventory"
   },
   {
     "id": "sample-006",
     "player": "Charizard",
     "year": 2023,
-    "set": "Pokémon 151",
+    "set": "Pok\u00e9mon 151",
     "cardNumber": "4/165",
     "variant": "Holo",
     "sport": "pokemon",
@@ -99,7 +140,7 @@
     "image": null,
     "buyUrl": null,
     "featured": false,
-    "notes": "SAMPLE CARD — replace with real inventory"
+    "notes": "SAMPLE CARD \u2014 replace with real inventory"
   },
   {
     "id": "sample-007",
@@ -116,7 +157,7 @@
     "image": null,
     "buyUrl": null,
     "featured": false,
-    "notes": "SAMPLE CARD — replace with real inventory"
+    "notes": "SAMPLE CARD \u2014 replace with real inventory"
   },
   {
     "id": "sample-008",
@@ -133,6 +174,6 @@
     "image": null,
     "buyUrl": null,
     "featured": false,
-    "notes": "SAMPLE CARD — replace with real inventory"
+    "notes": "SAMPLE CARD \u2014 replace with real inventory"
   }
 ]

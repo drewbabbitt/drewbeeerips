@@ -1,0 +1,26 @@
+[
+  {
+    "id": "gal-001",
+    "title": "Paul Skenes RC /99",
+    "subtitle": "Pulled live 7/12 — straight to the case",
+    "image": "assets/img/gallery/skenes-99.jpg",
+    "href": "https://www.ebay.com/itm/EXAMPLE",
+    "platform": "ebay"
+  },
+  {
+    "id": "gal-002",
+    "title": "Wemby Tribute RC",
+    "subtitle": "On the wall — grab it on stream",
+    "image": "assets/img/gallery/wemby.jpg",
+    "href": "https://www.whatnot.com/user/drewbeeerips",
+    "platform": "whatnot"
+  },
+  {
+    "id": "gal-003",
+    "title": "Charizard Holo — Pokémon 151",
+    "subtitle": "In-hand photo, ships sleeved + loaded",
+    "image": null,
+    "href": null,
+    "platform": "none"
+  }
+]
