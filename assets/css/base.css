@@ -335,6 +335,12 @@ a:hover { color: var(--gold); }
   text-align: center; color: var(--ink-dim); font-size: 0.8rem;
 }
 
+/* Trend badge — status colors, always paired with an arrow glyph */
+.trend { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.02em; white-space: nowrap; }
+.trend-up { color: #4ADE80; }
+.trend-down { color: #F87171; }
+.trend-flat { color: var(--ink-dim); }
+
 /* ---- Card detail modal ---- */
 .card-tile[data-card-id] { cursor: pointer; }
 body.modal-open { overflow: hidden; }

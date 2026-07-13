@@ -94,11 +94,36 @@ function compStrip(card) {
   return `<p class="comp-strip">${parts.join(" · ")}</p>`;
 }
 
-/* Tiny price-history sparkline (single series — purple line, gold end dot).
+/* Trend read on the sold-comp history: % move from first to latest point.
+   Used as the tile's sales hook and echoed in the detail modal. */
+function trend(card) {
+  const h = card.history;
+  if (!Array.isArray(h) || h.length < 2) return null;
+  // no badge off stale data — if nothing sold in 3 weeks, say nothing
+  const latest = +new Date(h[h.length - 1].d);
+  if (Date.now() - latest > 21 * 864e5) return null;
+  // judge the move over the last 30 days when enough points exist there
+  const win = h.filter((pt) => latest - +new Date(pt.d) <= 30 * 864e5);
+  const use = win.length >= 2 ? win : h;
+  // median of the first/last 3 points — one fluke sale shouldn't set the badge
+  const med = (a) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+  const k = Math.min(3, Math.floor(use.length / 2)) || 1;
+  const first = med(use.slice(0, k).map((p) => p.p));
+  const last = med(use.slice(-k).map((p) => p.p));
+  if (!first) return null;
+  const pct = Math.round(((last - first) / first) * 100);
+  if (pct > 75) return { cls: "trend-up", label: "▲ heating up fast" };
+  if (pct >= 3) return { cls: "trend-up", label: `▲ trending up ${pct}%` };
+  if (pct <= -3) return { cls: "trend-down", label: `▼ down ${-pct}% — buy the dip` };
+  return { cls: "trend-flat", label: "→ holding steady" };
+}
+
+/* Tiny price-history sparkline (single series — purple line, gold end dot)
+   plus the trend badge. Needs 2+ points.
    card.history = [{ d: "2026-06-01", p: 9.5 }, ...] oldest → newest (sold comps over time) */
 function sparkline(card) {
   const h = card.history;
-  if (!Array.isArray(h) || h.length < 3) return "";
+  if (!Array.isArray(h) || h.length < 2) return "";
   const W = 96, H = 26, PAD = 3;
   const prices = h.map((pt) => pt.p);
   const min = Math.min(...prices), max = Math.max(...prices);
@@ -107,16 +132,15 @@ function sparkline(card) {
   const y = (p) => (max === min ? H / 2 : H - PAD - ((p - min) / span) * (H - PAD * 2));
   const pts = prices.map((p, i) => `${x(i).toFixed(1)},${y(p).toFixed(1)}`).join(" ");
   const last = prices[prices.length - 1];
-  const first = prices[0];
-  const dir = last > first ? "up" : last < first ? "down" : "flat";
-  const title = esc(`Sold comps, ${h[0].d} to ${h[h.length - 1].d}: ${money(first)} → ${money(last)} (low ${money(min)}, high ${money(max)})`);
+  const t = trend(card);
+  const title = esc(`Sold comps, ${h[0].d} to ${h[h.length - 1].d}: ${money(prices[0])} → ${money(last)} (low ${money(min)}, high ${money(max)})`);
   return `
     <div class="spark-row" title="${title}">
       <svg class="spark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${title}">
         <polyline points="${pts}" fill="none" stroke="var(--purple-hot)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         <circle cx="${x(h.length - 1).toFixed(1)}" cy="${y(last).toFixed(1)}" r="3" fill="var(--gold)"/>
       </svg>
-      <span class="spark-note">comps ${dir === "up" ? "trending up" : dir === "down" ? "cooling off" : "steady"}</span>
+      ${t ? `<span class="spark-note trend ${t.cls}">${t.label}</span>` : ""}
     </div>`;
 }
 
@@ -252,7 +276,7 @@ function openCardModal(card, opener) {
         <div class="modal-body">
           <h3 class="display modal-player">${esc(card.player)}</h3>
           <p class="card-setline">${setline}${card.team ? " · " + esc(card.team) : ""}</p>
-          <div class="modal-pricerow"><span class="card-price">${money(card.price)}</span>${chip}</div>
+          <div class="modal-pricerow"><span class="card-price">${money(card.price)}</span>${chip}${(() => { const t = trend(card); return t ? `<span class="trend ${t.cls}">${t.label}</span>` : ""; })()}</div>
           ${card.notes ? `<p class="modal-notes dim">${esc(card.notes)}</p>` : ""}
           <dl class="modal-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
           <div class="modal-links">${links.join("")}</div>
