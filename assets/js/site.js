@@ -23,7 +23,9 @@ document.querySelectorAll("[data-site-link]").forEach((el) => {
 /* ---------- Singles inventory rendering ---------- */
 
 async function loadCards() {
-  const res = await fetch("data/cards.json");
+  // no-store: inventory changes mid-stream — visitors must never see the
+  // 10-minute-stale copy GitHub Pages' cache headers would otherwise allow
+  const res = await fetch("data/cards.json", { cache: "no-store" });
   if (!res.ok) throw new Error("Could not load cards.json");
   return res.json();
 }
@@ -223,7 +225,7 @@ async function renderGallery(containerId, opts = {}) {
   const el = document.getElementById(containerId);
   if (!el) return;
   try {
-    const res = await fetch("data/gallery.json");
+    const res = await fetch("data/gallery.json", { cache: "no-store" });
     if (!res.ok) throw new Error("Could not load gallery.json");
     let items = await res.json();
     if (opts.limit) items = items.slice(0, opts.limit);
