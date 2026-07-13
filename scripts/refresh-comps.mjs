@@ -99,6 +99,12 @@ for (const card of cards) {
         card.marketLow = low.price;
         card.marketLowUrl = low.url;
         card.marketCheckedAt = today;
+        // accumulate the ask track for the detail-modal price chart
+        if (!Array.isArray(card.marketHistory)) card.marketHistory = [];
+        const last = card.marketHistory[card.marketHistory.length - 1];
+        if (!last || last.d !== today) card.marketHistory.push({ d: today, p: low.price });
+        else last.p = low.price;
+        if (card.marketHistory.length > 90) card.marketHistory.splice(0, card.marketHistory.length - 90);
         changed++;
       }
       console.log(`  ${card.player} ${card.year} ${card.set}: market low $${low.price}`);

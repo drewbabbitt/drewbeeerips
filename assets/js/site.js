@@ -120,6 +120,185 @@ function sparkline(card) {
     </div>`;
 }
 
+/* ---------- Card detail modal + price history chart ---------- */
+
+/* Chart series colors are contrast/CVD-validated against --bg-panel (#1E1430);
+   they are darker steps of the brand hues on purpose — don't swap in --gold. */
+const CHART = { sold: "#BB8400", ask: "#A855F7" };
+
+const CARD_INDEX = {}; // id -> card, filled on render, read by the modal
+
+function fmtDate(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  const M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return `${M[m - 1]} ${d}`;
+}
+
+/* Price-over-time chart. Series: sold comps (card.history) and the nightly
+   market-low track (card.marketHistory). Handles 0, 1, or many points. */
+function priceChart(card) {
+  const series = [
+    { key: "sold", name: "Sold comps", color: CHART.sold, pts: Array.isArray(card.history) ? card.history : [] },
+    { key: "ask", name: "Market low ask", color: CHART.ask, pts: Array.isArray(card.marketHistory) ? card.marketHistory : [] },
+  ].filter((s) => s.pts.length);
+  if (!series.length) {
+    return '<p class="chart-empty dim">No price history yet — tracking builds automatically with each nightly market refresh.</p>';
+  }
+  const all = series.flatMap((s) => s.pts);
+  const dates = all.map((p) => +new Date(p.d));
+  let d0 = Math.min(...dates), d1 = Math.max(...dates);
+  if (d0 === d1) { d0 -= 7 * 864e5; d1 += 7 * 864e5; } // single day: pad a week each way
+  const prices = all.map((p) => p.p);
+  let p0 = Math.min(...prices), p1 = Math.max(...prices);
+  const pad = Math.max((p1 - p0) * 0.25, p1 * 0.12, 0.25);
+  p0 = Math.max(0, p0 - pad); p1 += pad;
+
+  const W = 560, H = 220, L = 46, R = 104, T = 14, B = 30;
+  const x = (t) => L + ((t - d0) / (d1 - d0)) * (W - L - R);
+  const y = (p) => T + (1 - (p - p0) / (p1 - p0)) * (H - T - B);
+
+  // ~4 nice y ticks
+  const span = p1 - p0;
+  const step = [0.25, 0.5, 1, 2, 5, 10, 25, 50].find((s) => span / s <= 4.5) || 100;
+  const ticks = [];
+  for (let v = Math.ceil(p0 / step) * step; v <= p1 + 1e-9; v += step) ticks.push(+v.toFixed(2));
+
+  let g = "";
+  for (const v of ticks) {
+    g += `<line x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" class="chart-grid"/>` +
+         `<text x="${L - 8}" y="${(y(v) + 4).toFixed(1)}" class="chart-tick" text-anchor="end">${money(v)}</text>`;
+  }
+  const xt = d0 === d1 ? [d0] : [d0, (d0 + d1) / 2, d1];
+  for (const t of xt) {
+    g += `<text x="${x(t).toFixed(1)}" y="${H - 8}" class="chart-tick" text-anchor="middle">${fmtDate(new Date(t).toISOString().slice(0, 10))}</text>`;
+  }
+  for (const s of series) {
+    const pts = [...s.pts].sort((a, b) => +new Date(a.d) - +new Date(b.d));
+    if (pts.length > 1) {
+      const path = pts.map((p) => `${x(+new Date(p.d)).toFixed(1)},${y(p.p).toFixed(1)}`).join(" ");
+      g += `<polyline points="${path}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+    for (const p of pts) {
+      const cx = x(+new Date(p.d)).toFixed(1), cy = y(p.p).toFixed(1);
+      g += `<circle cx="${cx}" cy="${cy}" r="4" fill="${s.color}" stroke="var(--bg-panel)" stroke-width="2"/>` +
+           `<circle cx="${cx}" cy="${cy}" r="12" fill="transparent" class="chart-hit" data-tip="${esc(`${fmtDate(p.d)} · ${money(p.p)} · ${s.name}`)}"/>`;
+    }
+    const last = pts[pts.length - 1];
+    g += `<text x="${(x(+new Date(last.d)) + 10).toFixed(1)}" y="${(y(last.p) + 4).toFixed(1)}" class="chart-endlabel">${money(last.p)} ${s.key === "sold" ? "sold" : "ask"}</text>`;
+  }
+
+  const legend = series.length > 1
+    ? `<div class="chart-legend">${series.map((s) => `<span class="chart-legend-item"><span class="chart-swatch" style="background:${s.color}"></span>${s.name}</span>`).join("")}</div>`
+    : `<p class="chart-solo dim">${series[0].name}</p>`;
+
+  const rows = series.flatMap((s) =>
+    [...s.pts].sort((a, b) => +new Date(a.d) - +new Date(b.d))
+      .map((p) => `<tr><td>${esc(p.d)}</td><td>${money(p.p)}</td><td>${s.name}</td></tr>`)
+  ).join("");
+
+  return `
+    ${legend}
+    <div class="chart-wrap">
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Price history for ${esc(card.player)}">${g}</svg>
+      <div class="chart-tip" hidden></div>
+    </div>
+    <details class="chart-table">
+      <summary>View as table</summary>
+      <table><thead><tr><th>Date</th><th>Price</th><th>Series</th></tr></thead><tbody>${rows}</tbody></table>
+    </details>`;
+}
+
+let modalOpener = null;
+
+function closeCardModal() {
+  const m = document.getElementById("card-modal");
+  if (m) m.remove();
+  document.body.classList.remove("modal-open");
+  if (modalOpener) { modalOpener.focus(); modalOpener = null; }
+}
+
+function openCardModal(card, opener) {
+  closeCardModal();
+  modalOpener = opener || null;
+  const sold = card.status === "sold";
+  const setline = [card.year, card.set, card.cardNumber ? "#" + card.cardNumber : "", card.variant]
+    .filter(Boolean).map(esc).join(" · ");
+  const chip = sold ? '<span class="chip chip-sold">Sold</span>'
+    : card.status === "pending" ? '<span class="chip chip-pending">Pending</span>'
+    : '<span class="chip chip-available">Available</span>';
+  const media = card.image
+    ? `<img src="${esc(card.image)}" alt="${esc(`${card.year} ${card.set} ${card.player}`)} card">`
+    : `<div class="card-placeholder"><span>${esc(initials(card.player))}</span></div>`;
+  const buyHref = esc(card.buyUrl || SITE.instagram);
+  const links = [];
+  if (!sold) links.push(`<a class="btn ${card.buyUrl ? "btn-gold" : "btn-ghost"}" href="${buyHref}" target="_blank" rel="noopener">${buyLabel(card.buyUrl)}</a>`);
+  if (card.compUrl) links.push(`<a class="btn btn-ghost" href="${esc(card.compUrl)}" target="_blank" rel="noopener">Sold comps ↗</a>`);
+  if (card.marketLowUrl) links.push(`<a class="btn btn-ghost" href="${esc(card.marketLowUrl)}" target="_blank" rel="noopener">Cheapest listing ↗</a>`);
+
+  const facts = [
+    ["Team", card.team], ["Grade", card.grade || "Raw"],
+    ["Last sold", typeof card.comp === "number" ? money(card.comp) : null],
+    ["Market low", typeof card.marketLow === "number" ? money(card.marketLow) + (card.marketCheckedAt ? ` <span class="dim">(${esc(card.marketCheckedAt)})</span>` : "") : null],
+  ].filter(([, v]) => v);
+
+  const el = document.createElement("div");
+  el.id = "card-modal";
+  el.innerHTML = `
+    <div class="modal-backdrop"></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-label="${esc(card.player)} card details">
+      <button type="button" class="modal-close" aria-label="Close">×</button>
+      <div class="modal-grid">
+        <div class="modal-media">${media}</div>
+        <div class="modal-body">
+          <h3 class="display modal-player">${esc(card.player)}</h3>
+          <p class="card-setline">${setline}${card.team ? " · " + esc(card.team) : ""}</p>
+          <div class="modal-pricerow"><span class="card-price">${money(card.price)}</span>${chip}</div>
+          ${card.notes ? `<p class="modal-notes dim">${esc(card.notes)}</p>` : ""}
+          <dl class="modal-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+          <div class="modal-links">${links.join("")}</div>
+        </div>
+      </div>
+      <div class="modal-chart">
+        <h4 class="modal-chart-title">Price history</h4>
+        ${priceChart(card)}
+      </div>
+    </div>`;
+  document.body.appendChild(el);
+  document.body.classList.add("modal-open");
+  el.querySelector(".modal-backdrop").addEventListener("click", closeCardModal);
+  el.querySelector(".modal-close").addEventListener("click", closeCardModal);
+  el.addEventListener("keydown", (e) => { if (e.key === "Escape") closeCardModal(); });
+  const tip = el.querySelector(".chart-tip");
+  if (tip) {
+    el.querySelectorAll(".chart-hit").forEach((c) => {
+      c.addEventListener("mouseenter", () => {
+        tip.textContent = c.dataset.tip;
+        const wrap = c.closest(".chart-wrap").getBoundingClientRect();
+        const dot = c.getBoundingClientRect();
+        tip.hidden = false;
+        tip.style.left = Math.min(dot.left - wrap.left + 14, wrap.width - 150) + "px";
+        tip.style.top = (dot.top - wrap.top - 34) + "px";
+      });
+      c.addEventListener("mouseleave", () => { tip.hidden = true; });
+    });
+  }
+  el.querySelector(".modal-close").focus();
+}
+
+/* Open the modal from a tile click/keypress (but never hijack real links) */
+function wireTileModals(container) {
+  container.addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
+    const tile = e.target.closest(".card-tile[data-card-id]");
+    if (tile) openCardModal(CARD_INDEX[tile.dataset.cardId], tile);
+  });
+  container.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const tile = e.target.closest(".card-tile[data-card-id]");
+    if (tile) { e.preventDefault(); openCardModal(CARD_INDEX[tile.dataset.cardId], tile); }
+  });
+}
+
 function cardTile(card) {
   const sold = card.status === "sold";
   const pending = card.status === "pending";
@@ -146,8 +325,9 @@ function cardTile(card) {
     ? ""
     : `<div class="card-buy"><a class="btn ${card.buyUrl ? "btn-gold" : "btn-ghost"}" href="${buyHref}" target="_blank" rel="noopener">${buyLabel(card.buyUrl)}</a></div>`;
 
+  if (card.id) CARD_INDEX[card.id] = card;
   return `
-  <article class="card-tile${sold ? " is-sold" : ""}" data-sport="${esc(card.sport)}" data-status="${esc(card.status)}">
+  <article class="card-tile${sold ? " is-sold" : ""}" data-sport="${esc(card.sport)}" data-status="${esc(card.status)}"${card.id ? ` data-card-id="${esc(card.id)}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="${esc(card.player)} — details and price history"` : ""}>
     <div class="card-media">${media}</div>
     <div class="card-body">
       <h3 class="card-player">${esc(card.player)}</h3>
@@ -182,6 +362,7 @@ async function renderCards(containerId, opts = {}) {
     el.innerHTML = cards.length
       ? cards.map(cardTile).join("")
       : '<p class="dim">Fresh inventory loading — check back soon or catch the next live rip.</p>';
+    if (!el.dataset.modalWired) { wireTileModals(el); el.dataset.modalWired = "1"; }
     el.dispatchEvent(new CustomEvent("cards:rendered", { detail: { count: cards.length } }));
   } catch (err) {
     el.innerHTML = `<p class="dim">Couldn&rsquo;t load the wall — refresh the page, or <a href="${SITE.instagram}" target="_blank" rel="noopener">DM on Instagram</a> to see what&rsquo;s available.</p>`;

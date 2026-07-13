@@ -58,7 +58,13 @@
     "featured": true,
     "notes": "",
     "comp": 2.54,
-    "compUrl": "https://www.ebay.com/sch/i.html?_nkw=2026+Topps+91AS-25+Clemente+crackle&LH_Sold=1&LH_Complete=1"
+    "compUrl": "https://www.ebay.com/sch/i.html?_nkw=2026+Topps+91AS-25+Clemente+crackle&LH_Sold=1&LH_Complete=1",
+    "history": [
+      {
+        "d": "2026-07-13",
+        "p": 2.54
+      }
+    ]
   },
   {
     "id": "2026-topps-91as-38-aaron-crackle",
@@ -77,7 +83,13 @@
     "featured": true,
     "notes": "",
     "comp": 2.25,
-    "compUrl": "https://www.ebay.com/sch/i.html?_nkw=2026+Topps+91AS-38+Hank+Aaron+crackle&LH_Sold=1&LH_Complete=1"
+    "compUrl": "https://www.ebay.com/sch/i.html?_nkw=2026+Topps+91AS-38+Hank+Aaron+crackle&LH_Sold=1&LH_Complete=1",
+    "history": [
+      {
+        "d": "2026-07-13",
+        "p": 2.25
+      }
+    ]
   },
   {
     "id": "2026-topps-91as-henderson-crackle",
@@ -147,7 +159,13 @@
     "featured": false,
     "notes": "2 copies available.",
     "comp": 1.88,
-    "compUrl": "https://www.ebay.com/sch/i.html?_nkw=2026+Topps+SMLB-32+Kurtz+stars+of+MLB&LH_Sold=1&LH_Complete=1"
+    "compUrl": "https://www.ebay.com/sch/i.html?_nkw=2026+Topps+SMLB-32+Kurtz+stars+of+MLB&LH_Sold=1&LH_Complete=1",
+    "history": [
+      {
+        "d": "2026-07-13",
+        "p": 1.88
+      }
+    ]
   },
   {
     "id": "2026-topps-smlb42-freeman",
@@ -166,7 +184,13 @@
     "featured": false,
     "notes": "",
     "comp": 1.14,
-    "compUrl": "https://www.ebay.com/sch/i.html?_nkw=2026+Topps+SMLB-42+Freeman+stars+of+MLB&LH_Sold=1&LH_Complete=1"
+    "compUrl": "https://www.ebay.com/sch/i.html?_nkw=2026+Topps+SMLB-42+Freeman+stars+of+MLB&LH_Sold=1&LH_Complete=1",
+    "history": [
+      {
+        "d": "2026-07-13",
+        "p": 1.14
+      }
+    ]
   },
   {
     "id": "2026-topps-smlb44-freeland",
@@ -185,7 +209,13 @@
     "featured": false,
     "notes": "",
     "comp": 0.99,
-    "compUrl": "https://www.ebay.com/sch/i.html?_nkw=2026+Topps+SMLB-44+Freeland+stars+of+MLB&LH_Sold=1&LH_Complete=1"
+    "compUrl": "https://www.ebay.com/sch/i.html?_nkw=2026+Topps+SMLB-44+Freeland+stars+of+MLB&LH_Sold=1&LH_Complete=1",
+    "history": [
+      {
+        "d": "2026-07-13",
+        "p": 0.99
+      }
+    ]
   },
   {
     "id": "2026-topps-smlb45-chourio",
@@ -204,7 +234,13 @@
     "featured": false,
     "notes": "",
     "comp": 1.5,
-    "compUrl": "https://www.ebay.com/sch/i.html?_nkw=2026+Topps+SMLB-45+Chourio+stars+of+MLB&LH_Sold=1&LH_Complete=1"
+    "compUrl": "https://www.ebay.com/sch/i.html?_nkw=2026+Topps+SMLB-45+Chourio+stars+of+MLB&LH_Sold=1&LH_Complete=1",
+    "history": [
+      {
+        "d": "2026-07-13",
+        "p": 1.5
+      }
+    ]
   },
   {
     "id": "2026-topps-smlb48-schlittler",
@@ -223,7 +259,13 @@
     "featured": false,
     "notes": "",
     "comp": 1.0,
-    "compUrl": "https://www.ebay.com/sch/i.html?_nkw=2026+Topps+SMLB-48+Schlittler+stars+of+MLB&LH_Sold=1&LH_Complete=1"
+    "compUrl": "https://www.ebay.com/sch/i.html?_nkw=2026+Topps+SMLB-48+Schlittler+stars+of+MLB&LH_Sold=1&LH_Complete=1",
+    "history": [
+      {
+        "d": "2026-07-13",
+        "p": 1.0
+      }
+    ]
   },
   {
     "id": "2026-topps-smlb49-schwarber",
@@ -344,7 +386,13 @@
     "featured": false,
     "notes": "",
     "comp": 1.69,
-    "compUrl": "https://www.ebay.com/sch/i.html?_nkw=2026+Topps+ATT-11+Skubal+all+topps+team&LH_Sold=1&LH_Complete=1"
+    "compUrl": "https://www.ebay.com/sch/i.html?_nkw=2026+Topps+ATT-11+Skubal+all+topps+team&LH_Sold=1&LH_Complete=1",
+    "history": [
+      {
+        "d": "2026-07-13",
+        "p": 1.69
+      }
+    ]
   },
   {
     "id": "2026-topps-s2-432-feltner-foil",
