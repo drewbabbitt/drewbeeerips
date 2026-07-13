@@ -1,1 +1,27 @@
-[]
+[
+  {
+    "id": "2026-topps-s2-410-hayden-harris-orange",
+    "player": "Hayden Harris",
+    "year": 2026,
+    "set": "Topps Series 2",
+    "cardNumber": "410",
+    "variant": "Orange Sun Foil RC",
+    "sport": "baseball",
+    "team": "Braves",
+    "price": 1,
+    "grade": "Raw",
+    "status": "available",
+    "image": "assets/img/cards/2026-topps-s2-hayden-harris-410-orange.jpg",
+    "buyUrl": null,
+    "featured": true,
+    "notes": "Undrafted free agent turned Braves bullpen arm — rookie card, retail-exclusive orange sun foil.",
+    "comp": 1.29,
+    "compUrl": "https://www.ebay.com/sch/i.html?_nkw=2026+Topps+Series+2+Hayden+Harris+410+orange+foil&LH_Sold=1&LH_Complete=1",
+    "history": [
+      {
+        "d": "2026-07-04",
+        "p": 1.29
+      }
+    ]
+  }
+]
