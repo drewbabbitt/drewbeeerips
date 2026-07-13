@@ -123,7 +123,10 @@ function trend(card) {
    card.history = [{ d: "2026-06-01", p: 9.5 }, ...] oldest → newest (sold comps over time) */
 function sparkline(card) {
   const h = card.history;
-  if (!Array.isArray(h) || h.length < 2) return "";
+  if (!Array.isArray(h) || !h.length) return "";
+  if (h.length === 1) {
+    return `<div class="spark-row"><span class="spark-note dim">1 sale tracked (${money(h[0].p)}) — chart builds as sales land</span></div>`;
+  }
   const W = 96, H = 26, PAD = 3;
   const prices = h.map((pt) => pt.p);
   const min = Math.min(...prices), max = Math.max(...prices);

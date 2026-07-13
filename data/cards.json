@@ -19,6 +19,10 @@
     "compUrl": "https://www.ebay.com/sch/i.html?_nkw=2026+Topps+Series+2+Hayden+Harris+410+orange+foil&LH_Sold=1&LH_Complete=1",
     "history": [
       {
+        "d": "2026-07-03",
+        "p": 1.0
+      },
+      {
         "d": "2026-07-04",
         "p": 1.29
       }
@@ -731,7 +735,46 @@
     "image": "assets/img/cards/2026-topps-smlb51-merrill.jpg",
     "buyUrl": null,
     "featured": false,
-    "notes": ""
+    "notes": "",
+    "history": [
+      {
+        "d": "2026-06-10",
+        "p": 2.99
+      },
+      {
+        "d": "2026-06-12",
+        "p": 1.0
+      },
+      {
+        "d": "2026-06-13",
+        "p": 1.39
+      },
+      {
+        "d": "2026-06-14",
+        "p": 1.0
+      },
+      {
+        "d": "2026-06-20",
+        "p": 1.0
+      },
+      {
+        "d": "2026-06-24",
+        "p": 0.65
+      },
+      {
+        "d": "2026-06-27",
+        "p": 1.25
+      },
+      {
+        "d": "2026-06-28",
+        "p": 1.49
+      },
+      {
+        "d": "2026-07-02",
+        "p": 2.0
+      }
+    ],
+    "comp": 2.0
   },
   {
     "id": "2026-topps-smlb52-eldridge",
@@ -742,13 +785,40 @@
     "variant": "Stars of MLB RC",
     "sport": "baseball",
     "team": "Giants",
-    "price": 1.5,
+    "price": 0.75,
     "grade": "Raw",
     "status": "available",
     "image": "assets/img/cards/2026-topps-smlb52-eldridge.jpg",
     "buyUrl": null,
     "featured": false,
-    "notes": ""
+    "notes": "",
+    "history": [
+      {
+        "d": "2026-06-21",
+        "p": 1.69
+      },
+      {
+        "d": "2026-06-22",
+        "p": 1.49
+      },
+      {
+        "d": "2026-06-25",
+        "p": 0.99
+      },
+      {
+        "d": "2026-07-02",
+        "p": 0.99
+      },
+      {
+        "d": "2026-07-04",
+        "p": 2.5
+      },
+      {
+        "d": "2026-07-05",
+        "p": 0.99
+      }
+    ],
+    "comp": 0.99
   },
   {
     "id": "2026-topps-smlb-lindor",
@@ -1502,46 +1572,95 @@
     "variant": "Orange Sun Foil",
     "sport": "baseball",
     "team": "D-backs",
-    "price": 1.25,
+    "price": 2,
     "grade": "Raw",
     "status": "available",
     "image": "assets/img/cards/2026-topps-s2-459-marte-orange.jpg",
     "buyUrl": null,
     "featured": false,
-    "notes": ""
+    "notes": "",
+    "history": [
+      {
+        "d": "2026-07-01",
+        "p": 2.29
+      }
+    ],
+    "comp": 2.29
   },
   {
     "id": "2026-topps-s2-kwan-orange",
     "player": "Steven Kwan",
     "year": 2026,
     "set": "Topps Series 2",
-    "cardNumber": "548",
+    "cardNumber": "675",
     "variant": "Orange Sun Foil",
     "sport": "baseball",
     "team": "Guardians",
-    "price": 1,
+    "price": 0.75,
     "grade": "Raw",
     "status": "available",
     "image": "assets/img/cards/2026-topps-s2-kwan-orange.jpg",
     "buyUrl": null,
     "featured": false,
-    "notes": ""
+    "notes": "",
+    "history": [
+      {
+        "d": "2026-06-15",
+        "p": 1.69
+      },
+      {
+        "d": "2026-06-25",
+        "p": 0.99
+      }
+    ],
+    "comp": 0.99
   },
   {
     "id": "2026-topps-s2-reds-all-smiles-foil",
-    "player": "Reds \u2014 All Smiles",
+    "player": "Elly De La Cruz / Reds \u2014 All Smiles",
     "year": 2026,
     "set": "Topps Series 2",
-    "cardNumber": null,
+    "cardNumber": "553",
     "variant": "Silver Foil",
     "sport": "baseball",
     "team": "Reds",
-    "price": 1,
+    "price": 1.5,
     "grade": "Raw",
     "status": "available",
     "image": "assets/img/cards/2026-topps-s2-reds-all-smiles-foil.jpg",
     "buyUrl": null,
     "featured": false,
-    "notes": "Grinnin' and winnin' \u2014 Reds celebration combo card."
+    "notes": "Elly De La Cruz grinnin' and winnin' \u2014 Reds celebration card, foil.",
+    "history": [
+      {
+        "d": "2026-06-11",
+        "p": 1.99
+      },
+      {
+        "d": "2026-06-12",
+        "p": 1.75
+      },
+      {
+        "d": "2026-06-16",
+        "p": 4.0
+      },
+      {
+        "d": "2026-06-25",
+        "p": 2.5
+      },
+      {
+        "d": "2026-07-02",
+        "p": 0.99
+      },
+      {
+        "d": "2026-07-06",
+        "p": 3.0
+      },
+      {
+        "d": "2026-07-08",
+        "p": 1.99
+      }
+    ],
+    "comp": 1.99
   }
 ]
