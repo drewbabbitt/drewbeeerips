@@ -1,0 +1,46 @@
+name: Refresh market comps
+
+on:
+  schedule:
+    - cron: "0 13 * * *" # daily ~6am Pacific
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# NOTE: the scheduled cron only registers once this file exists on the repo's
+# DEFAULT branch. The site currently deploys from `build`, so SITE_BRANCH below
+# pins checkout+push there; when `build` merges to main and Pages switches to
+# main, change SITE_BRANCH to main.
+env:
+  SITE_BRANCH: build
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SITE_BRANCH }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Refresh market lows from eBay
+        env:
+          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+        run: node scripts/refresh-comps.mjs
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet data/cards.json; then
+            echo "No market changes today."
+            exit 0
+          fi
+          git config user.name "drewbeee-rips-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/cards.json
+          git commit -m "Nightly market comp refresh"
+          git push

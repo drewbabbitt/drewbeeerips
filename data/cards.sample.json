@@ -1,0 +1,179 @@
+[
+  {
+    "id": "sample-001",
+    "player": "Jackson Merrill",
+    "year": 2024,
+    "set": "Topps Chrome",
+    "cardNumber": "195",
+    "variant": "RC",
+    "sport": "baseball",
+    "team": "Padres",
+    "price": 4,
+    "grade": "Raw",
+    "status": "available",
+    "image": null,
+    "buyUrl": null,
+    "featured": true,
+    "notes": "SAMPLE CARD \u2014 replace with real inventory",
+    "comp": 6.5,
+    "compUrl": "https://www.ebay.com/sch/i.html?_nkw=2024+Topps+Chrome+Jackson+Merrill+195+RC&LH_Sold=1&LH_Complete=1",
+    "history": [
+      {
+        "d": "2026-05-15",
+        "p": 8.0
+      },
+      {
+        "d": "2026-05-29",
+        "p": 7.25
+      },
+      {
+        "d": "2026-06-12",
+        "p": 6.75
+      },
+      {
+        "d": "2026-06-26",
+        "p": 6.5
+      }
+    ]
+  },
+  {
+    "id": "sample-002",
+    "player": "Paul Skenes",
+    "year": 2024,
+    "set": "Topps Update",
+    "cardNumber": "US1",
+    "variant": "Rookie Debut",
+    "sport": "baseball",
+    "team": "Pirates",
+    "price": 6,
+    "grade": "Raw",
+    "status": "available",
+    "image": null,
+    "buyUrl": null,
+    "featured": true,
+    "notes": "SAMPLE CARD \u2014 replace with real inventory",
+    "comp": 9.0,
+    "compUrl": "https://www.ebay.com/sch/i.html?_nkw=2024+Topps+Update+Paul+Skenes+US1&LH_Sold=1&LH_Complete=1",
+    "marketLow": 8.5,
+    "history": [
+      {
+        "d": "2026-05-15",
+        "p": 7.5
+      },
+      {
+        "d": "2026-05-29",
+        "p": 8.0
+      },
+      {
+        "d": "2026-06-12",
+        "p": 8.75
+      },
+      {
+        "d": "2026-06-26",
+        "p": 9.0
+      }
+    ]
+  },
+  {
+    "id": "sample-003",
+    "player": "Caleb Williams",
+    "year": 2024,
+    "set": "Panini Prizm",
+    "cardNumber": "301",
+    "variant": "RC",
+    "sport": "football",
+    "team": "Bears",
+    "price": 5,
+    "grade": "Raw",
+    "status": "available",
+    "image": null,
+    "buyUrl": null,
+    "featured": true,
+    "notes": "SAMPLE CARD \u2014 replace with real inventory"
+  },
+  {
+    "id": "sample-004",
+    "player": "Victor Wembanyama",
+    "year": 2023,
+    "set": "Panini Hoops",
+    "cardNumber": "136",
+    "variant": "Tribute RC",
+    "sport": "basketball",
+    "team": "Spurs",
+    "price": 8,
+    "grade": "Raw",
+    "status": "pending",
+    "image": null,
+    "buyUrl": null,
+    "featured": false,
+    "notes": "SAMPLE CARD \u2014 replace with real inventory"
+  },
+  {
+    "id": "sample-005",
+    "player": "Elly De La Cruz",
+    "year": 2023,
+    "set": "Topps Chrome Update",
+    "cardNumber": "USC88",
+    "variant": "RC Refractor",
+    "sport": "baseball",
+    "team": "Reds",
+    "price": 7,
+    "grade": "Raw",
+    "status": "available",
+    "image": null,
+    "buyUrl": null,
+    "featured": true,
+    "notes": "SAMPLE CARD \u2014 replace with real inventory"
+  },
+  {
+    "id": "sample-006",
+    "player": "Charizard",
+    "year": 2023,
+    "set": "Pok\u00e9mon 151",
+    "cardNumber": "4/165",
+    "variant": "Holo",
+    "sport": "pokemon",
+    "team": "",
+    "price": 3,
+    "grade": "Raw",
+    "status": "available",
+    "image": null,
+    "buyUrl": null,
+    "featured": false,
+    "notes": "SAMPLE CARD \u2014 replace with real inventory"
+  },
+  {
+    "id": "sample-007",
+    "player": "Bobby Witt Jr.",
+    "year": 2020,
+    "set": "Bowman Chrome Draft",
+    "cardNumber": "BD-101",
+    "variant": "1st Bowman",
+    "sport": "baseball",
+    "team": "Royals",
+    "price": 9,
+    "grade": "Raw",
+    "status": "sold",
+    "image": null,
+    "buyUrl": null,
+    "featured": false,
+    "notes": "SAMPLE CARD \u2014 replace with real inventory"
+  },
+  {
+    "id": "sample-008",
+    "player": "Marvin Harrison Jr.",
+    "year": 2024,
+    "set": "Donruss",
+    "cardNumber": "302",
+    "variant": "Rated Rookie",
+    "sport": "football",
+    "team": "Cardinals",
+    "price": 4,
+    "grade": "Raw",
+    "status": "available",
+    "image": null,
+    "buyUrl": null,
+    "featured": false,
+    "notes": "SAMPLE CARD \u2014 replace with real inventory"
+  }
+]
